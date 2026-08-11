@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    container_name: ldm-poc-db
+    environment:
+      POSTGRES_DB: ldm_poc
+      POSTGRES_USER: ldm
+      POSTGRES_PASSWORD: ldm123
+    ports:
+      - "5439:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ldm -d ldm_poc"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

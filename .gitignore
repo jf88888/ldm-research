@@ -1,0 +1,17 @@
+# Generated / downloaded artifacts — regenerable via scripts
+data/
+model/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Env / secrets
+.env
+.env.*
+
+# OS / editor
+.DS_Store
